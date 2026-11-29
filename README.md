@@ -10,7 +10,7 @@ admin) can edit or delete it.
 
 ## Technologies
 
-HTML5, CSS3, vanilla JavaScript, PHP 8+, MySQL (PDO)
+HTML5, CSS3, JavaScript, PHP 8+, MySQL (PDO)
 
 ## Team
 
