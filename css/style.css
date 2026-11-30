@@ -382,3 +382,23 @@ a:focus-visible {
 .see-all {
     margin-top: 1.25rem;
 }
+
+/* ============================
+   11. Recipes page
+   ============================ */
+.page-title {
+    margin: 0 0 1rem;
+}
+
+.filter-list {
+    margin-bottom: 1.5rem;
+}
+
+.category-list a.is-active {
+    background: var(--color-border);
+}
+
+.result-count {
+    margin: 0 0 1rem;
+    color: var(--color-muted);
+}
