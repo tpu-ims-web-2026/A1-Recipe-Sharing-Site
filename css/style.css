@@ -400,5 +400,13 @@ a:focus-visible {
 
 .result-count {
     margin: 0 0 1rem;
+   12. Search on the recipes page
+   ============================ */
+.page-search {
+    max-width: 600px;
+    margin: 0 0 1.5rem;
+}
+
+.no-results {
     color: var(--color-muted);
 }
