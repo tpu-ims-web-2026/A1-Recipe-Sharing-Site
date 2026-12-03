@@ -56,6 +56,13 @@ require __DIR__ . '/includes/header.php';
 
         <a class="back-link" href="recipes.php">&larr; Back to recipes</a>
 
+                <?php if (!empty($_SESSION['flash_success'])): ?>
+            <p class="alert alert-success" role="status">
+                <?= htmlspecialchars($_SESSION['flash_success'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+            <?php unset($_SESSION['flash_success']); ?>
+        <?php endif; ?>
+
         <article class="recipe-detail">
             <div class="recipe-detail-photo">
                 <?php if (!empty($recipe['image'])): ?>
