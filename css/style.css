@@ -617,3 +617,20 @@ a:focus-visible {
 .btn:focus-visible {
     background: var(--color-border);
 }
+
+/* ============================
+   15. Recipe actions and edit form
+   ============================ */
+.recipe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: -1rem 0 2rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}

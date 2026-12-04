@@ -6,3 +6,4 @@ uploads/*
 Thumbs.db
 Desktop.ini
 .vscode/
+dev_login.php

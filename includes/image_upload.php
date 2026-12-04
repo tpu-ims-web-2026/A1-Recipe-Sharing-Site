@@ -67,3 +67,20 @@ if (!function_exists('save_uploaded_image')) {
         return ['name' => $filename, 'error' => null];
     }
 }
+
+
+
+if (!function_exists('delete_uploaded_image')) {
+    // Deletes a photo from uploads/. Only file names that look EXACTLY like the
+    // names we generate (32 hex characters + extension) are accepted.
+    function delete_uploaded_image(?string $filename): void
+    {
+        if ($filename === null || !preg_match('/^[a-f0-9]{32}\.(jpg|png|webp)$/', $filename)) {
+            return;
+        }
+        $path = __DIR__ . '/../uploads/' . $filename;
+        if (is_file($path)) {
+            @unlink($path);
+        }
+    }
+}

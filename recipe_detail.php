@@ -3,6 +3,7 @@
 // Shows ONE recipe: recipe_detail.php?id=3
 
 require __DIR__ . '/config/config.php';
+require __DIR__ . '/includes/helpers.php';
 
 // 1) Read the id from the URL: it must be a positive integer
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, [
@@ -85,6 +86,12 @@ require __DIR__ . '/includes/header.php';
                 <span>By <?= htmlspecialchars($recipe['author'], ENT_QUOTES, 'UTF-8') ?></span>
                 <span><?= htmlspecialchars($created, ENT_QUOTES, 'UTF-8') ?></span>
             </p>
+
+                        <?php if (can_manage_recipe($recipe)): ?>
+                <p class="recipe-actions">
+                    <a class="btn" href="edit_recipe.php?id=<?= (int) $recipe['id'] ?>">Edit recipe</a>
+                </p>
+            <?php endif; ?>
 
             <div class="recipe-body">
                 <section class="recipe-panel recipe-ingredients">

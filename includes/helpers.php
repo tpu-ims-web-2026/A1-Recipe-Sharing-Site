@@ -37,3 +37,20 @@ if (!function_exists('post_text')) {
         return trim($value);
     }
 }
+
+
+if (!function_exists('can_manage_recipe')) {
+    // True if the logged-in user owns the recipe OR is an admin.
+    // $recipe must contain the 'user_id' column of the recipes table.
+    // If anything is missing, the answer is false (safe by default).
+    function can_manage_recipe(array $recipe): bool
+    {
+        if (!isset($_SESSION['user_id'], $recipe['user_id'])) {
+            return false;
+        }
+        if (($_SESSION['role'] ?? '') === 'admin') {
+            return true;
+        }
+        return (int) $recipe['user_id'] === (int) $_SESSION['user_id'];
+    }
+}
