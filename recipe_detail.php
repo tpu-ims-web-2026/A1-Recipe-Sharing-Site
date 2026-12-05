@@ -88,8 +88,9 @@ require __DIR__ . '/includes/header.php';
             </p>
 
                         <?php if (can_manage_recipe($recipe)): ?>
-                <p class="recipe-actions">
+                              <p class="recipe-actions">
                     <a class="btn" href="edit_recipe.php?id=<?= (int) $recipe['id'] ?>">Edit recipe</a>
+                    <a class="btn" href="delete_recipe.php?id=<?= (int) $recipe['id'] ?>">Delete recipe</a>
                 </p>
             <?php endif; ?>
 
