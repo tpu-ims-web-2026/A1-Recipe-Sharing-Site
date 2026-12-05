@@ -1,0 +1,5 @@
+# uploads/.htaccess
+# Uploaded files must only be shown, never executed.
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+    Require all denied
+</FilesMatch>
