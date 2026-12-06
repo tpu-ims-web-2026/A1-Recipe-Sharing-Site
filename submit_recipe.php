@@ -94,7 +94,7 @@ $page_title = 'Share a Recipe';
 require 'includes/header.php';
 ?>
 
-<section class="form-card">
+<section class="form-card form-card-wide">
     <h1>Share a recipe</h1>
 
     <?php if (!empty($errors)): ?>

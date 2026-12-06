@@ -496,3 +496,100 @@ a:focus-visible {
 .recipe-comments {
     margin-top: 2.5rem;
 }
+
+/* ============================
+   14. Forms (login, register, share recipe)
+   ============================ */
+.form-card {
+    max-width: 480px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+}
+
+.form-card-wide {
+    max-width: 680px;
+}
+
+.form-card h1 {
+    margin-top: 0;
+}
+
+.form-card label {
+    display: block;
+    margin: 1rem 0 0.3rem;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-card input[type="file"] {
+    padding: 0.6rem;
+    border-style: dashed;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.form-card input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.form-card input[type="file"]::file-selector-button:hover {
+    background: var(--color-border);
+}
+
+.form-card button {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.form-card button:hover,
+.form-card button:focus-visible {
+    background: var(--color-border);
+}
+
+.form-errors {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    border: 1px solid #b85c5c;
+    border-radius: 8px;
+    background: rgba(184, 92, 92, 0.15);
+}
+
+.form-success {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #5c9b72;
+    border-radius: 8px;
+    background: rgba(92, 155, 114, 0.15);
+}
