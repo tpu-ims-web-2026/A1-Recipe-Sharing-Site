@@ -81,10 +81,10 @@ require 'includes/header.php';
             value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8')?>" required>
         
         <label for="password">Password</label>
-        <input type=password" id="password" name="password" required>
+        <input type="password" id="password" name="password" required>
 
-        <label for="password_confirm">Password</label>
-        <input type="password_confirm" id="password_confirm" name="password_confirm" required>
+        <label for="password_confirm">Confirm Password</label>
+        <input type="password" id="password_confirm" name="password_confirm" required>
 
         <button type="submit">Register</button>
     </form>

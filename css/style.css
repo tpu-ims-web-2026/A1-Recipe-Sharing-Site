@@ -496,10 +496,12 @@ a:focus-visible {
     margin-top: 2.5rem;
 }
 
+
 /* ============================
-<<<<<<< HEAD
-   14. Forms (login, register, share recipe)
+   14. Forms and messages
    ============================ */
+
+/* Login, Register and Share Recipe card */
 .form-card {
     max-width: 480px;
     margin: 2rem auto;
@@ -509,6 +511,7 @@ a:focus-visible {
     background: var(--color-surface);
 }
 
+/* Wider card for Share Recipe */
 .form-card-wide {
     max-width: 680px;
 }
@@ -517,25 +520,95 @@ a:focus-visible {
     margin-top: 0;
 }
 
+/* Form labels */
 .form-card label {
     display: block;
     margin: 1rem 0 0.3rem;
 }
 
+/* General form inputs */
 .form-card input,
 .form-card textarea,
 .form-card select {
     width: 100%;
     padding: 0.7rem 0.9rem;
-=======
-   14. Forms and messages
-   ============================ */
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-text);
+    color: var(--color-bg);
+    font: inherit;
+}
 
-/* Makes the "hidden" attribute always win over other display rules */
+/* Text areas */
+.form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* File upload */
+.form-card input[type="file"] {
+    padding: 0.6rem;
+    border-style: dashed;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.form-card input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.form-card input[type="file"]::file-selector-button:hover {
+    background: var(--color-border);
+}
+
+/* Form buttons */
+.form-card button {
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.form-card button:hover,
+.form-card button:focus-visible {
+    background: var(--color-border);
+}
+
+/* Validation errors */
+.form-errors {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    border: 1px solid #b85c5c;
+    border-radius: 8px;
+    background: rgba(184, 92, 92, 0.15);
+}
+
+/* Success message */
+.form-success {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #5c9b72;
+    border-radius: 8px;
+    background: rgba(92, 155, 114, 0.15);
+}
+
+/* Makes the hidden attribute always work */
 [hidden] {
     display: none !important;
 }
 
+/* General alerts */
 .alert {
     margin: 0 0 1.5rem;
     padding: 0.9rem 1.1rem;
@@ -561,6 +634,7 @@ a:focus-visible {
     border-left: 6px solid var(--color-muted);
 }
 
+/* Share Recipe form */
 .recipe-form {
     max-width: 700px;
 }
@@ -575,90 +649,6 @@ a:focus-visible {
     font-weight: 600;
 }
 
-.recipe-form input[type="text"],
-.recipe-form select,
-.recipe-form textarea {
-    width: 100%;
-    padding: 0.75rem 0.9rem;
->>>>>>> b1b64e7c56eb2a1c5ca3c86a893f0822bed5a1d4
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-text);
-    color: var(--color-bg);
-<<<<<<< HEAD
-    font-size: 1rem;
-    font-family: inherit;
-}
-
-.form-card textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.form-card input[type="file"] {
-    padding: 0.6rem;
-    border-style: dashed;
-    background: transparent;
-    color: var(--color-text);
-    cursor: pointer;
-}
-
-.form-card input[type="file"]::file-selector-button {
-    margin-right: 0.75rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    cursor: pointer;
-}
-
-.form-card input[type="file"]::file-selector-button:hover {
-    background: var(--color-border);
-}
-
-.form-card button {
-    margin-top: 1.25rem;
-    padding: 0.75rem 1.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.form-card button:hover,
-.form-card button:focus-visible {
-    background: var(--color-border);
-}
-
-.form-errors {
-    margin: 0 0 1rem;
-    padding: 0.75rem 1rem 0.75rem 2rem;
-    border: 1px solid #b85c5c;
-    border-radius: 8px;
-    background: rgba(184, 92, 92, 0.15);
-}
-
-.form-success {
-    margin: 0 0 1rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid #5c9b72;
-    border-radius: 8px;
-    background: rgba(92, 155, 114, 0.15);
-=======
-    font: inherit;
-}
-
-.recipe-form textarea {
-    resize: vertical;
-}
-
-.recipe-form input[type="file"] {
-    color: var(--color-text);
-}
-
 .recipe-form input:focus-visible,
 .recipe-form select:focus-visible,
 .recipe-form textarea:focus-visible {
@@ -666,6 +656,7 @@ a:focus-visible {
     outline-offset: 2px;
 }
 
+/* Helper text */
 .form-hint {
     margin: 0.35rem 0 0;
     color: var(--color-muted);
@@ -685,6 +676,7 @@ a:focus-visible {
     font-weight: 600;
 }
 
+/* Image preview */
 .image-preview {
     display: block;
     width: 100%;
@@ -694,6 +686,7 @@ a:focus-visible {
     border-radius: 8px;
 }
 
+/* General button */
 .btn {
     display: inline-block;
     padding: 0.8rem 1.6rem;
@@ -715,6 +708,7 @@ a:focus-visible {
 /* ============================
    15. Recipe actions and edit form
    ============================ */
+
 .recipe-actions {
     display: flex;
     flex-wrap: wrap;
@@ -727,5 +721,4 @@ a:focus-visible {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
->>>>>>> b1b64e7c56eb2a1c5ca3c86a893f0822bed5a1d4
 }
