@@ -202,14 +202,13 @@ a:focus-visible {
     min-height: 65vh;
     padding: 3rem 1rem;
     text-align: center;
-    /* fallback color, shown if the photo is missing */
     background-color: var(--color-surface);
-    /* dark overlay (#11212D at 65%) on top of the photo keeps the text readable */
     background-image:
-        linear-gradient(rgba(17, 33, 45, 0.65), rgba(17, 33, 45, 0.65)),
+        linear-gradient(rgba(17, 33, 45, 0.45), rgba(17, 33, 45, 0.45)),
         url("../images/hero.jpg");
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero-content {
@@ -265,7 +264,7 @@ a:focus-visible {
 
 @media (max-width: 700px) {
     .hero {
-        min-height: 55vh;
+        min-height: 45vh;
     }
 
     .hero-search {
@@ -498,6 +497,7 @@ a:focus-visible {
 }
 
 /* ============================
+<<<<<<< HEAD
    14. Forms (login, register, share recipe)
    ============================ */
 .form-card {
@@ -527,10 +527,65 @@ a:focus-visible {
 .form-card select {
     width: 100%;
     padding: 0.7rem 0.9rem;
+=======
+   14. Forms and messages
+   ============================ */
+
+/* Makes the "hidden" attribute always win over other display rules */
+[hidden] {
+    display: none !important;
+}
+
+.alert {
+    margin: 0 0 1.5rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+}
+
+.alert p {
+    margin: 0 0 0.4rem;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.alert-error {
+    border-left: 6px solid var(--color-text);
+}
+
+.alert-success {
+    border-left: 6px solid var(--color-muted);
+}
+
+.recipe-form {
+    max-width: 700px;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.recipe-form input[type="text"],
+.recipe-form select,
+.recipe-form textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+>>>>>>> b1b64e7c56eb2a1c5ca3c86a893f0822bed5a1d4
     border: 1px solid var(--color-border);
     border-radius: 8px;
     background: var(--color-text);
     color: var(--color-bg);
+<<<<<<< HEAD
     font-size: 1rem;
     font-family: inherit;
 }
@@ -592,4 +647,85 @@ a:focus-visible {
     border: 1px solid #5c9b72;
     border-radius: 8px;
     background: rgba(92, 155, 114, 0.15);
+=======
+    font: inherit;
+}
+
+.recipe-form textarea {
+    resize: vertical;
+}
+
+.recipe-form input[type="file"] {
+    color: var(--color-text);
+}
+
+.recipe-form input:focus-visible,
+.recipe-form select:focus-visible,
+.recipe-form textarea:focus-visible {
+    outline: 2px solid var(--color-muted);
+    outline-offset: 2px;
+}
+
+.form-hint {
+    margin: 0.35rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.char-counter {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    text-align: right;
+}
+
+.field-error {
+    margin: 0.35rem 0 0;
+    font-weight: 600;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin-top: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background: var(--color-border);
+}
+
+/* ============================
+   15. Recipe actions and edit form
+   ============================ */
+.recipe-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: -1rem 0 2rem;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+>>>>>>> b1b64e7c56eb2a1c5ca3c86a893f0822bed5a1d4
 }

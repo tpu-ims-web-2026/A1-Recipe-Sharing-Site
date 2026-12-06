@@ -1,8 +1,12 @@
+
 <?php
 // submit_recipe.php
-// Lets a logged-in user share a new recipe,with an optional photo.
+// Allows logged-in users to share a new recipe with an optional photo.
 
-require 'config/config.php';
+require __DIR__ . '/config/config.php';
+require __DIR__ . '/includes/helpers.php';
+require __DIR__ . '/includes/image_upload.php';
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -13,88 +17,141 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-//Categories for the dropdown list
-$categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll(PDO::FETCH_ASSOC);
+// Categories for the dropdown list
+$categories = $pdo->query(
+    'SELECT id, name FROM categories ORDER BY name'
+)->fetchAll(PDO::FETCH_ASSOC);
 
 $errors = [];
-$title = '';
-$category_id = 0;
-$ingredients = '';
-$instructions = '';
+
+$old = [
+    'title'        => '',
+    'category_id'  => '',
+    'ingredients'  => '',
+    'instructions' => '',
+];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = trim($_POST['title'] ?? '');
-    $category_id = (int) ($_POST['category_id'] ?? 0);
-    $ingredients = trim($_POST['ingredients'] ?? '');
-    $instructions = trim($_POST['instructions'] ?? '');
 
-    if ($title === '' || $ingredients === '' || $instructions === '') {
-        $errors[] = 'Please fill in all fields.';
-    }
-    if (mb_strlen($title) > 150) {
-        $errors[] = 'The title must be 150 characters or fewer.';
+    // Read form data and keep old values if validation fails
+    $old['title']        = post_text('title');
+    $old['category_id']  = post_text('category_id');
+    $old['ingredients']  = post_text('ingredients');
+    $old['instructions'] = post_text('instructions');
+
+    // 1. CSRF protection
+    if (!csrf_is_valid($_POST['csrf_token'] ?? null)) {
+        $errors[] = 'Your session has expired. Please try again.';
     }
 
-    // Check that the chosen category really exists
-    $stmt = $pdo->prepare('SELECT id FROM categories WHERE id = ?');
-    $stmt->execute([$category_id]);
-    if (!$stmt->fetch()) {
+    // 2. Title validation
+    $title_length = mb_strlen($old['title']);
+
+    if ($title_length < 3 || $title_length > 150) {
+        $errors[] = 'The title must be between 3 and 150 characters.';
+    }
+
+    // 3. Category validation
+    $category_id = filter_var(
+        $old['category_id'],
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1]]
+    );
+
+    $category_exists = false;
+
+    if ($category_id !== false) {
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM categories WHERE id = :id'
+        );
+        $stmt->execute([':id' => $category_id]);
+
+        $category_exists = (int) $stmt->fetchColumn() > 0;
+    }
+
+    if (!$category_exists) {
         $errors[] = 'Please choose a category.';
     }
 
-    // Photo upload (optional)
+    // 4. Ingredients validation
+    if (
+        $old['ingredients'] === '' ||
+        mb_strlen($old['ingredients']) > 3000
+    ) {
+        $errors[] = 'Please enter the ingredients (maximum 3000 characters).';
+    }
+
+    // 5. Instructions validation
+    $instructions_length = mb_strlen($old['instructions']);
+
+    if ($instructions_length < 10 || $instructions_length > 8000) {
+        $errors[] = 'The preparation steps must be between 10 and 8000 characters.';
+    }
+
+    // 6. Optional photo upload
     $image_name = null;
 
-    if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
-        if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
-            $errors[] = 'The photo could not be uploaded.';
-        } elseif ($_FILES['image']['size'] > 2 * 1024 * 1024) {
-            $errors[] = 'The photo must be smaller than 2 MB.';
-        } else {
-            // Check the REAL file type, not the name the visitor gave it
-            $finfo = new finfo(FILEINFO_MIME_TYPE);
-            $mime = $finfo->file($_FILES['image']['tmp_name']);
-            $allowed = [
-                'image/jpeg' => 'jpg',
-                'image/png'  => 'png',
-                'image/webp' => 'webp',
-            ];
-
-            if (!isset($allowed[$mime])) {
-                $errors[] = 'Only JPG, PNG or WEBP photos are allowed.';
-            } else {
-                // Random file name, so nobody can overwrite or guess other files
-                $image_name = bin2hex(random_bytes(16)) . '.' . $allowed[$mime];
-            }
-        }
-    }
-
-    // Save the photo
-    if (empty($errors) && $image_name !== null) {
-        $target = __DIR__ . '/uploads/' . $image_name;
-        if (!move_uploaded_file($_FILES['image']['tmp_name'], $target)) {
-            $errors[] = 'The photo could not be saved.';
-        }
-    }
-
-    // Save the recipe
     if (empty($errors)) {
-        $stmt = $pdo->prepare(
-            'INSERT INTO recipes (user_id, category_id, title, ingredients, instructions, image)
-             VALUES (?, ?, ?, ?, ?, ?)'
+        $upload = save_uploaded_image(
+            $_FILES['image'] ?? ['error' => UPLOAD_ERR_NO_FILE]
         );
-        $stmt->execute([$_SESSION['user_id'], $category_id, $title, $ingredients, $instructions, $image_name]);
 
-        header('Location: recipe_detail.php?id=' . $pdo->lastInsertId());
-        exit;
+        if ($upload['error'] !== null) {
+            $errors[] = $upload['error'];
+        } else {
+            $image_name = $upload['name'];
+        }
+    }
+
+    // 7. Save the recipe to the database
+    if (empty($errors)) {
+        try {
+            $stmt = $pdo->prepare(
+                'INSERT INTO recipes
+                (user_id, category_id, title, ingredients, instructions, image)
+                VALUES
+                (:user_id, :category_id, :title, :ingredients, :instructions, :image)'
+            );
+
+            $stmt->execute([
+                ':user_id'      => (int) $_SESSION['user_id'],
+                ':category_id'  => $category_id,
+                ':title'        => $old['title'],
+                ':ingredients'  => $old['ingredients'],
+                ':instructions' => $old['instructions'],
+                ':image'        => $image_name,
+            ]);
+
+            $new_id = (int) $pdo->lastInsertId();
+
+            // Remove the old CSRF token after successful submission
+            unset($_SESSION['csrf_token']);
+
+            $_SESSION['flash_success'] = 'Your recipe was published!';
+
+            // Redirect to the recipe detail page
+            header('Location: recipe_detail.php?id=' . $new_id);
+            exit;
+
+        } catch (PDOException $e) {
+
+            // Keep database details in the server log
+            error_log($e->getMessage());
+
+            // Delete the uploaded photo if saving the recipe failed
+            delete_uploaded_image($image_name);
+
+            $errors[] = 'Sorry, the recipe could not be saved. Please try again.';
+        }
     }
 }
 
 $page_title = 'Share a Recipe';
-require 'includes/header.php';
+require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="form-card form-card-wide">
+
     <h1>Share a recipe</h1>
 
     <?php if (!empty($errors)): ?>
@@ -105,33 +162,72 @@ require 'includes/header.php';
         </ul>
     <?php endif; ?>
 
-    <form method="post" action="submit_recipe.php" enctype="multipart/form-data">
-        <label for="title">Title</label>
-        <input type="text" id="title" name="title" maxlength="150"
-               value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>" required>
+    <!-- Filled by JavaScript -->
+    <div id="form-errors" class="alert alert-error"
+         role="alert" tabindex="-1" hidden></div>
+
+    <form class="recipe-form" id="recipe-form"
+          action="submit_recipe.php"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token"
+               value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
+
+        <label for="title">Recipe title</label>
+        <input type="text" id="title" name="title"
+               required minlength="3" maxlength="150"
+               value="<?= htmlspecialchars($old['title'], ENT_QUOTES, 'UTF-8') ?>">
+
+        <span class="char-counter" data-counter-for="title"></span>
 
         <label for="category_id">Category</label>
         <select id="category_id" name="category_id" required>
             <option value="">Choose a category</option>
+
             <?php foreach ($categories as $cat): ?>
                 <option value="<?= (int) $cat['id'] ?>"
-                    <?= (int) $cat['id'] === $category_id ? 'selected' : '' ?>>
+                    <?= (string) $cat['id'] === $old['category_id'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars($cat['name'], ENT_QUOTES, 'UTF-8') ?>
                 </option>
             <?php endforeach; ?>
+
         </select>
 
         <label for="ingredients">Ingredients (one per line)</label>
-        <textarea id="ingredients" name="ingredients" rows="6" required><?= htmlspecialchars($ingredients, ENT_QUOTES, 'UTF-8') ?></textarea>
+        <textarea id="ingredients" name="ingredients"
+                  rows="7" required maxlength="3000"
+                  placeholder="One ingredient per line, for example:&#10;2 eggs&#10;1 cup of milk&#10;1 cup of flour"><?= htmlspecialchars($old['ingredients'], ENT_QUOTES, 'UTF-8') ?></textarea>
+
+        <span class="char-counter" data-counter-for="ingredients"></span>
 
         <label for="instructions">Preparation</label>
-        <textarea id="instructions" name="instructions" rows="8" required><?= htmlspecialchars($instructions, ENT_QUOTES, 'UTF-8') ?></textarea>
+        <textarea id="instructions" name="instructions"
+                  rows="9" required minlength="10" maxlength="8000"
+                  placeholder="Explain how to prepare the recipe in your own words."><?= htmlspecialchars($old['instructions'], ENT_QUOTES, 'UTF-8') ?></textarea>
 
-        <label for="image">Photo (optional, JPG, PNG or WEBP, max 2 MB)</label>
-        <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp">
+        <span class="char-counter" data-counter-for="instructions"></span>
 
-        <button type="submit">Share recipe</button>
+        <label for="image">Photo (optional)</label>
+        <input type="file" id="image" name="image"
+               accept="image/jpeg,image/png,image/webp">
+
+        <p class="form-hint">
+            JPG, PNG or WebP, maximum 1 MB.
+        </p>
+
+        <p class="form-hint">
+            Please upload only photos you own or have permission to use.
+        </p>
+
+        <p class="field-error" id="image-error"></p>
+
+        <img id="image-preview" class="image-preview"
+             alt="Preview of the selected photo" hidden>
+
+        <button type="submit" class="btn">Share recipe</button>
+
     </form>
 </section>
 
-<?php require 'includes/footer.php'; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>

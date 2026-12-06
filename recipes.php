@@ -1,61 +1,56 @@
+
 <?php
 // recipes.php
-// Lists all recipes. Optional filter: recipes.php?category=3
-
-require __DIR__ . '/config/config.php';
-
-// 1) Read the category filter from the URL and make sure it is a positive integer.
-//    If it is missing or invalid, $category_id becomes null (= show all recipes).
-// Lists recipes. Optional filters in the URL:
-//   recipes.php?category=3   -> only one category
-//   recipes.php?q=potato     -> ingredient search
+// Lists all recipes.
+// Optional filters:
+// recipes.php?category=3
+// recipes.php?q=potato
 // Both filters can be combined.
 
 require __DIR__ . '/config/config.php';
 
-// 1) Category filter: must be a positive integer, otherwise it is ignored
+// 1) Category filter
 $category_id = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1],
 ]);
+
 if (!$category_id) {
     $category_id = null;
 }
 
-// 2) All categories, for the filter buttons (no user input here)
-$categories = $pdo->query('SELECT id, name FROM categories ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
-
-// 3) If a category is selected, load its name for the page title (prepared statement)
-// 2) Search word: must be plain text (not an array), trimmed, max 100 characters
+// 2) Search word
 $search = $_GET['q'] ?? '';
+
 if (!is_string($search)) {
     $search = '';
 }
+
 $search = mb_substr(trim($search), 0, 100);
 
-// 3) All categories, for the filter buttons (no user input here)
-$categories = $pdo->query('SELECT id, name FROM categories ORDER BY id')->fetchAll(PDO::FETCH_ASSOC);
+// 3) Load all categories
+$categories = $pdo->query(
+    'SELECT id, name FROM categories ORDER BY id'
+)->fetchAll(PDO::FETCH_ASSOC);
 
-// 4) Name of the selected category (prepared statement)
+// 4) Get selected category name
 $category = null;
+
 if ($category_id !== null) {
-    $stmt = $pdo->prepare('SELECT id, name FROM categories WHERE id = :id');
+    $stmt = $pdo->prepare(
+        'SELECT id, name FROM categories WHERE id = :id'
+    );
+
     $stmt->execute([':id' => $category_id]);
     $category = $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-// 4) Load the recipes (with category name and author name)
-// 5) Build the recipe query. Only fixed SQL text is added here;
-//    user values are sent separately through $params.
-$sql = 'SELECT r.id, r.title, r.image, c.name AS category_name, u.username AS author
+// 5) Build recipe query
+$sql = 'SELECT r.id, r.title, r.image,
+               c.name AS category_name,
+               u.username AS author
         FROM recipes r
         JOIN categories c ON c.id = r.category_id
         JOIN users u ON u.id = r.user_id';
-$params = [];
-
-if ($category_id !== null) {
-    $sql .= ' WHERE r.category_id = :category_id';
-    $params[':category_id'] = $category_id;
-}
 
 $where = [];
 $params = [];
@@ -66,26 +61,26 @@ if ($category_id !== null) {
 }
 
 if ($search !== '') {
-    // Escape \ % _ so the visitor's text is searched literally, then add % on both sides
     $where[] = 'r.ingredients LIKE :search';
     $params[':search'] = '%' . addcslashes($search, '\\%_') . '%';
 }
 
-if ($where) {
+if (!empty($where)) {
     $sql .= ' WHERE ' . implode(' AND ', $where);
 }
 
 $sql .= ' ORDER BY r.created_at DESC, r.id DESC';
 
+// 6) Execute query
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
+
 $recipes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$page_title = $category ? $category['name'] : 'Recipes';
-// 6) Page title and heading
+// 7) Page title and heading
 if ($search !== '') {
     $page_title = 'Search results';
-    $heading = 'Results for “' . $search . '”';
+    $heading = 'Results for "' . $search . '"';
 } elseif ($category) {
     $page_title = $category['name'];
     $heading = $category['name'];
@@ -94,26 +89,55 @@ if ($search !== '') {
     $heading = 'Recipes';
 }
 
+// 8) Header
 require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container">
-    <h1 class="page-title"><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></h1>
-    <h1 class="page-title"><?= htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') ?></h1>
 
-    <form class="hero-search page-search" action="recipes.php" method="GET" role="search">
-        <label for="page-search" class="visually-hidden">Search recipes by ingredient</label>
-        <input type="search" id="page-search" name="q"
-               placeholder="Search by ingredient, e.g. potato"
-               maxlength="100"
-               value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>">
+    <h1 class="page-title">
+        <?= htmlspecialchars($heading, ENT_QUOTES, 'UTF-8') ?>
+    </h1>
+
+    <?php if (!empty($_SESSION['flash_success'])): ?>
+        <p class="alert alert-success" role="status">
+            <?= htmlspecialchars($_SESSION['flash_success'], ENT_QUOTES, 'UTF-8') ?>
+        </p>
+        <?php unset($_SESSION['flash_success']); ?>
+    <?php endif; ?>
+
+    <!-- Ingredient search -->
+    <form class="hero-search page-search"
+          action="recipes.php"
+          method="GET"
+          role="search">
+
+        <label for="page-search" class="visually-hidden">
+            Search recipes by ingredient
+        </label>
+
+        <input
+            type="search"
+            id="page-search"
+            name="q"
+            placeholder="Search by ingredient, e.g. potato"
+            maxlength="100"
+            value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+        >
+
         <button type="submit">Search</button>
     </form>
 
+    <!-- Category filters -->
     <ul class="category-list filter-list">
+
         <li>
-            <a href="recipes.php" class="<?= $category_id === null ? 'is-active' : '' ?>">All</a>
+            <a href="recipes.php"
+               class="<?= $category_id === null ? 'is-active' : '' ?>">
+                All
+            </a>
         </li>
+
         <?php foreach ($categories as $cat): ?>
             <li>
                 <a href="recipes.php?category=<?= (int) $cat['id'] ?>"
@@ -122,34 +146,55 @@ require __DIR__ . '/includes/header.php';
                 </a>
             </li>
         <?php endforeach; ?>
+
     </ul>
 
+    <!-- Recipe results -->
     <?php if (empty($recipes)): ?>
-        <p>No recipes found.</p>
-    <?php else: ?>
-        <p class="result-count"><?= count($recipes) ?> recipe(s)</p>
+
         <p class="no-results">
+
             <?php if ($search !== ''): ?>
-                No recipes found with the ingredient “<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>”.
-                Try another ingredient or <a href="recipes.php">see all recipes</a>.
+
+                No recipes found with the ingredient
+                "<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>".
+
+                Try another ingredient or
+                <a href="recipes.php">see all recipes</a>.
+
             <?php else: ?>
+
                 No recipes found.
+
             <?php endif; ?>
+
         </p>
+
     <?php else: ?>
+
         <p class="result-count">
+
             <?= count($recipes) ?> recipe(s)
+
             <?php if ($search !== ''): ?>
                 · <a href="recipes.php">Clear search</a>
             <?php endif; ?>
+
         </p>
+
         <div class="recipe-grid">
+
             <?php foreach ($recipes as $recipe): ?>
+
                 <?php require __DIR__ . '/includes/recipe_card.php'; ?>
+
             <?php endforeach; ?>
+
         </div>
+
     <?php endif; ?>
+
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+
