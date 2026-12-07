@@ -722,3 +722,81 @@ a:focus-visible {
     align-items: center;
     gap: 0.75rem;
 }
+
+/* ===========================
+   16. Profile Page
+   =========================== */
+
+.profile-header {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+}
+
+.profile-header .page-title {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.profile-stats {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.profile-stat-box {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.profile-stat-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.profile-stat-label {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.profile-item {
+    flex: 1 1 250px;
+    max-width: 340px;
+}
+
+.profile-item .recipe-card {
+    max-width:none;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+}
+
+.profile-actions a {
+    flex: 1;
+    padding:0.45rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-align: center;
+    text-decoration: none;
+}
+
+.profile-actions a:hover,
+.profile-actions a:focus-visible {
+    background: var(--color-border);
+}
+
