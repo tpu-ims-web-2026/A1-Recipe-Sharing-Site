@@ -112,9 +112,18 @@ require __DIR__ . '/includes/header.php';
         </article>
 
         <!-- Temporary placeholder: the comments list and form will be connected here -->
-        <section class="recipe-comments" id="comments">
+                <section class="recipe-comments" id="comments">
             <h2 class="section-title">Comments</h2>
-            <p class="no-results">Comments will appear here soon.</p>
+            <?php
+            // The comment list and form live in includes/comments.php.
+            // Available there: $pdo, $recipe, the session, csrf_token(), csrf_is_valid(), post_text().
+            $comments_file = __DIR__ . '/includes/comments.php';
+            if (is_file($comments_file) && filesize($comments_file) > 0) {
+                require $comments_file;
+            } else {
+                echo '<p class="no-results">Comments will appear here soon.</p>';
+            }
+            ?>
         </section>
 
     <?php endif; ?>
