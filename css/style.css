@@ -205,7 +205,7 @@ a:focus-visible {
     background-color: var(--color-surface);
     background-image:
         linear-gradient(rgba(17, 33, 45, 0.45), rgba(17, 33, 45, 0.45)),
-        url("../images/hero.jpg");
+        url("https://crumblyrecipes.site.je/images/hero.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
