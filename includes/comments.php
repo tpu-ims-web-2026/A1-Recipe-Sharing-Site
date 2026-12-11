@@ -14,12 +14,12 @@ $stmt->execute([(int) $recipe['id']]);
 $comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 //An error message left by add_comment.php (it is shown onle once)
-$comment_error = $SESSION['comment_error'] ?? null;
+$comment_error = $_SESSION['comment_error'] ?? null;
 unset($_SESSION['comment_error']);
 ?>
 
 <?php if ($comment_error): ?>
-    <p class="comment_error" role="alert"><?= htmlspecialchars($comment_error, ENT_QUOTES, 'UTF-8') ?></p>
+    <p class="comment-error" role="alert"><?= htmlspecialchars($comment_error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endif; ?>
 
 <?php if (empty($comments)): ?>
@@ -44,7 +44,7 @@ unset($_SESSION['comment_error']);
         <input type="hidden" name="recipe_id" value="<?= (int) $recipe['id'] ?>">
         
         <label for="comment">Add a comment</label>
-        <textarea id="comment" name="comment" rows="4" maxlength="100" required></textarea>
+        <textarea id="comment" name="comment" rows="4" maxlength="1000" required></textarea>
 
         <button type="submit">Post comment</button>
     </form>
