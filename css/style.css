@@ -985,4 +985,114 @@ a:focus-visible {
     color: var(--color-text);
 }
 
+@media (max-width: 600px) {
+    .recipe-comments {
+        padding: 1rem 0;
+    }
+
+    .comment-meta {
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .comment-form button {
+        width: 100%;
+    }
+}
+
+
+/* ============================
+   19. Privacy Notice Page
+   ============================ */
+
+.privacy-page {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+}
+
+.privacy-hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.privacy-label {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    background: var(--color-surface);
+    border-radius: 20px;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.privacy-hero h1 {
+    margin: 1.2rem 0 0.5rem;
+    color: var(--color-text);
+    font-family: Georgia, serif;
+    font-size: 2.8rem;
+}
+
+.privacy-subtitle {
+    color: var(--color-muted);
+    font-size: 1.1rem;
+}
+
+.privacy-content {
+    padding: 1.5rem 2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+}
+
+.privacy-section {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.privacy-section:last-child {
+    border-bottom: none;
+}
+
+.privacy-section h2 {
+    margin: 0 0 0.7rem;
+    color: var(--color-text);
+    font-size: 1.2rem;
+}
+
+.privacy-section p {
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.7;
+}
+
+.privacy-footer {
+    margin-top: 1.5rem;
+    padding: 1.3rem;
+    text-align: center;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.privacy-footer p {
+    margin: 0;
+    color: var(--color-text);
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+    .privacy-page {
+        padding: 2rem 1rem;
+    }
+
+    .privacy-hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .privacy-content {
+        padding: 1rem;
+    }
+}
 
