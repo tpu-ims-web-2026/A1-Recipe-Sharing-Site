@@ -9,5 +9,3 @@ Desktop.ini
 .vscode/
 dev_login.php
 
-#veri tabanındaki kişisel bilgiler
-config.example.php
