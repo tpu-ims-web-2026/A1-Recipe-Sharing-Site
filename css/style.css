@@ -723,56 +723,8 @@ a:focus-visible {
     gap: 0.75rem;
 }
 
-
 /* ============================
-   16. Comments
-   ============================ */
-
-.comment-list {
-    list-style: none;
-    margin: 0 0 1.5rem;
-    padding: 0;
-}
-
-.comment {
-    margin-bottom: 1rem;
-    padding: 1rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    background: var(--color-surface);
-}
-
-.comment-meta {
-    margin: 0 0 0.4rem;
-    color: var(--color-muted);
-    font-size: 0.9rem;
-}
-
-.comment-meta strong {
-    color: var(--color-text);
-}
-
-.comment-body {
-    margin: 0;
-}
-
-.comment-form {
-    max-width: 700px;
-}
-
-.comment-form textarea {
-    width: 100%;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background: var(--color-text);
-    color: var(--color-bg);
-    font: inherit;
-    resize: vertical;
-}
-
-/* ============================
-   17. Profile Page
+   16. Profile Page
    ============================ */
 
 .profile-header {
@@ -849,7 +801,7 @@ a:focus-visible {
 }
 
 /* ============================
-   18. About Page
+   17. About Page
    ============================ */
 
 .about-page {
@@ -937,6 +889,100 @@ a:focus-visible {
     margin:0;
 }
 
+/* ============================
+   18. Comments Section
+   ============================ */
 
+.recipe-comments {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.recipe-comments .section-title {
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+}
+
+.comment-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.comment {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.comment-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.7rem;
+}
+
+.comment-meta strong {
+    color: var(--color-text);
+}
+
+.comment-meta span {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.comment-text {
+    margin: 0;
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.comment-form {
+    max-width: 650px;
+    margin-top: 1.5rem;
+}
+
+.comment-form label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+}
+
+.comment-form textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.comment-form button {
+    margin-top: 0.8rem;
+    padding: 0.7rem 1.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.comment-form button:hover {
+    background: var(--color-border);
+}
+
+.comment-error {
+    padding: 0.8rem;
+    border: 1px solid #b85c5c;
+    border-radius: 8px;
+    color: var(--color-text);
+}
 
 
